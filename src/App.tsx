@@ -1,12 +1,12 @@
 import { Ear, FaceSmile, Gear } from "@gravity-ui/icons";
 import {
 	AsideHeader,
-	type DrawerItemProps,
 	FooterItem,
 	type MenuItem,
 	MobileHeader,
 	MobileHeaderFooterItem,
 	type MobileMenuItem,
+	type PanelItemProps,
 } from "@gravity-ui/navigation";
 import { Sheet } from "@gravity-ui/uikit";
 import { useState } from "react";
@@ -32,7 +32,7 @@ export const App = () => {
 		},
 	] satisfies MenuItem[] | MobileMenuItem[];
 
-	const panelItems = [{ children: <Settings />, id: "1", visible: isSettingsOpen }] satisfies DrawerItemProps[];
+	const panelItems = [{ children: <Settings />, id: "1", open: isSettingsOpen }] satisfies PanelItemProps[];
 
 	const toggleSettings = () => {
 		setIsSettingsOpen(prev => !prev);
@@ -77,14 +77,12 @@ export const App = () => {
 				renderFooter={() => (
 					<FooterItem
 						compact={isCompact}
-						item={{
-							icon: Gear,
-							id: "1",
-							onItemClick: () => {
-								setIsSettingsOpen(prev => !prev);
-							},
-							title: "Settings",
+						icon={Gear}
+						id="1"
+						onItemClick={() => {
+							setIsSettingsOpen(prev => !prev);
 						}}
+						title="Settings"
 					/>
 				)}
 			/>
